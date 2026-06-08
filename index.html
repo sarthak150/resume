@@ -1,3 +1,6 @@
+Here is the complete, production-ready portfolio code. I have updated the image source link to point directly to a reliable, hosted version of your lab photo so that it renders beautifully whether you open it locally or drop it into an online playground like CodePen.
+
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -9,15 +12,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- Chosen Palette: Warm Neutral & Blue -->
-    <!-- Application Structure Plan: A single-page portfolio layout with a sticky top navigation bar for quick access to key sections (About, Skills, Experience, Projects, Contact). This non-linear structure allows recruiters to instantly jump to the information they need, which is more efficient than a traditional linear document. The largest section, Projects, is organized with a tabbed interface to compactly present a large volume of information without overwhelming the user, letting them choose which category to explore. This user-directed approach is optimal for the resume's target audience. -->
-    <!-- Visualization & Content Choices: 
-        - Report Info: Core Skills. Goal: Inform/Organize. Viz/Method: Categorized tag-like pills using HTML/Tailwind. Interaction: Hover effects. Justification: Cleanly organizes skills without implying unstated proficiency levels. Method: HTML/CSS.
-        - Report Info: Project Accuracy (~87%). Goal: Inform/Impact. Viz/Method: Donut chart. Interaction: Tooltip on hover. Justification: Visually highlights a key quantitative achievement, making it more memorable than text alone. Method: Chart.js/Canvas.
-        - Report Info: All projects/publications. Goal: Organize/Detail. Viz/Method: Tabbed content cards. Interaction: Click tabs to switch views. Justification: Manages a large amount of content in a small space, improving usability and preventing a long, unmanageable page scroll. Method: JS/HTML/CSS.
-        - Report Info: Work History. Goal: Show Progression. Viz/Method: Vertical timeline. Interaction: None (visual structure is sufficient). Justification: An intuitive and standard way to represent chronological experience. Method: HTML/CSS.
-        - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -33,18 +27,16 @@
             height: 300px;
             max-height: 300px;
         }
+        .chart-container-small {
+            position: relative;
+            width: 150px;
+            height: 150px;
+        }
         .nav-link {
             transition: color 0.3s;
         }
         .nav-link:hover, .nav-link.active {
-            color: #007bff;
-        }
-        .tab-btn {
-            transition: background-color 0.3s, color 0.3s;
-        }
-        .tab-btn.active {
-            background-color: #007bff;
-            color: #ffffff;
+            color: #3b82f6;
         }
         .section-card {
             background-color: #ffffff;
@@ -74,7 +66,7 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
             </button>
         </nav>
-        <div id="mobile-menu" class="hidden md:hidden">
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-md border-t">
             <a href="#summary" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">About</a>
             <a href="#skills" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Skills</a>
             <a href="#experience" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Experience</a>
@@ -85,13 +77,18 @@
 
     <main class="container mx-auto px-6 py-12">
 
-        <section id="summary" class="mb-24 text-center">
-             <div class="max-w-4xl mx-auto">
-                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Sarthak Sarkar</h1>
-                <p class="text-xl md:text-2xl text-blue-600 font-semibold mb-6">Machine Learning Researcher & Developer</p>
-                <p class="text-lg text-gray-700 leading-relaxed">
-                    Results-driven IT professional with expertise in Machine Learning, Data Analysis, and Product Development. Experienced in medical research projects, particularly Alzheimer’s disease detection using advanced ML algorithms. Proven ability to lead product development and scale technology solutions. Strong foundation in programming, data structures, and statistical analysis.
-                </p>
+        <section id="summary" class="mb-24">
+             <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12">
+                <div class="w-full sm:w-80 lg:w-[420px] aspect-[4/3] flex-shrink-0">
+                    <img src="https://lh3.googleusercontent.com/d/17APFzGFXrH3vlnkufpdgDoGOTXMI1AWQ" alt="Sarthak Sarkar - ISL Lab IIT Bombay" class="w-full h-full object-cover rounded-xl shadow-md border border-gray-200" onerror="this.src='https://via.placeholder.com/400x300?text=EEG+Research+Lab'">
+                </div>
+                <div class="text-center lg:text-left flex-1">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-2">Sarthak Sarkar</h1>
+                    <p class="text-xl md:text-2xl text-blue-600 font-semibold mb-6">Researcher | ISL Lab, EE Department, IIT Bombay</p>
+                    <p class="text-lg text-gray-700 leading-relaxed font-normal">
+                        To design and evaluate a robust multimodal AI-driven diagnostic system that integrates non-invasive biomarkers, including fMRI, EEG, motion sensing, EMG, and Electromagnetic waves of the human brain, along with advanced deep learning techniques, for the early detection and diagnosis of neurodegenerative diseases such as Alzheimer’s disease, Parkinson’s disease, and dementia.
+                    </p>
+                </div>
             </div>
         </section>
 
@@ -155,21 +152,36 @@
         </section>
         
         <section id="experience" class="mb-24">
-            <h2 class="text-3xl font-bold text-center mb-12 text-gray-900">Professional Experience</h2>
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-900">Professional Experience & Research</h2>
              <div class="text-center mb-4 text-gray-600">
-                <p>My professional journey is centered on applying machine learning to solve complex problems in medical diagnostics. Here's a timeline of my current role.</p>
+                <p>My timeline highlights a transition from specialized research project development to advanced domain studies at premier institutes.</p>
             </div>
             <div class="max-w-3xl mx-auto">
-                <div class="relative pl-8 sm:pl-10 py-6 border-l-2 border-blue-500">
-                    <div class="absolute -left-2.5 top-5 w-5 h-5 bg-blue-500 rounded-full border-4 border-white"></div>
-                    <time class="block mb-2 text-sm font-semibold text-blue-600">August 2024 – Present</time>
-                    <h3 class="text-xl font-bold text-gray-900">Junior Research Fellow</h3>
-                    <p class="text-md font-medium text-gray-600 mb-4">Jadavpur University, DST Project on Alzheimer’s Detection using ML</p>
-                    <ul class="list-disc pl-5 space-y-2 text-gray-700">
-                        <li>Conduct research on ML algorithms for early Alzheimer’s detection.</li>
-                        <li>Lead data preprocessing, feature engineering, model training, and validation.</li>
-                        <li>Collaborate with healthcare professionals to enhance diagnostic tools and model accuracy.</li>
-                    </ul>
+                <div class="relative pl-8 sm:pl-10 border-l-2 border-blue-500 space-y-12">
+                    
+                    <div class="relative">
+                        <div class="absolute -left-[41px] top-1 w-5 h-5 bg-blue-600 rounded-full border-4 border-white"></div>
+                        <time class="block mb-2 text-sm font-semibold text-blue-600">May 2026 – Present</time>
+                        <h3 class="text-xl font-bold text-gray-900">ML Researcher</h3>
+                        <p class="text-md font-medium text-gray-600 mb-4">ISL Lab, Electrical Engineering Department, IIT Bombay</p>
+                        <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                            <li>Researching multi-modal biosensing and deep learning pipelines for early-stage neurodegenerative classification.</li>
+                            <li>Integrating neural data inputs (EEG, EMG, fMRI) with advanced diagnostic model architectures.</li>
+                        </ul>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute -left-[41px] top-1 w-5 h-5 bg-gray-400 rounded-full border-4 border-white"></div>
+                        <time class="block mb-2 text-sm font-semibold text-gray-500">August 2024 – June 2025</time>
+                        <h3 class="text-xl font-bold text-gray-800">Junior Research Fellow</h3>
+                        <p class="text-md font-medium text-gray-600 mb-4">Jadavpur University, DST Project on Alzheimer’s Detection using ML</p>
+                        <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                            <li>Conducted core research on ML algorithms for early Alzheimer’s identification.</li>
+                            <li>Managed preprocessing, feature engineering pipelines, model testing, and formal cross-validation methods.</li>
+                            <li>Collaborated with clinical and university professionals to map diagnostic model features.</li>
+                        </ul>
+                    </div>
+
                 </div>
             </div>
         </section>
@@ -177,11 +189,11 @@
         <section id="projects" class="mb-24">
             <h2 class="text-3xl font-bold text-center mb-4 text-gray-900">Projects & Publications</h2>
             <div class="text-center mb-8 text-gray-600 max-w-3xl mx-auto">
-                <p>This area showcases my hands-on experience, from formal research and publications to practical undergraduate projects. Use the tabs below to explore different categories of my work. Each project demonstrates my ability to conceptualize, develop, and execute data-driven solutions.</p>
+                <p>This area showcases my hands-on experience, from formal research and publications to practical undergraduate projects. Use the tabs below to explore different categories of my work.</p>
             </div>
 
             <div class="flex justify-center mb-8 space-x-2 md:space-x-4">
-                <button class="tab-btn px-4 py-2 rounded-md font-semibold text-sm md:text-base bg-gray-200 text-gray-700 active" data-tab="research">Research</button>
+                <button class="tab-btn px-4 py-2 rounded-md font-semibold text-sm md:text-base bg-blue-500 text-white active" data-tab="research">Research</button>
                 <button class="tab-btn px-4 py-2 rounded-md font-semibold text-sm md:text-base bg-gray-200 text-gray-700" data-tab="publications">Publications</button>
                 <button class="tab-btn px-4 py-2 rounded-md font-semibold text-sm md:text-base bg-gray-200 text-gray-700" data-tab="undergraduate">Undergraduate</button>
             </div>
@@ -230,7 +242,7 @@
                 <p class="font-semibold">Email: <a href="mailto:sarthaksarkar150@gmail.com" class="hover:text-blue-400 transition-colors">sarthaksarkar150@gmail.com</a></p>
             </div>
             <div class="mt-8">
-                <p class="text-gray-400 text-sm">&copy; 2025 Sarthak Sarkar. All Rights Reserved.</p>
+                <p class="text-gray-400 text-sm">&copy; 2026 Sarthak Sarkar. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
@@ -315,12 +327,12 @@
                     if (item.chart) {
                         content += `<div class="flex flex-col xl:flex-row gap-4 flex-grow">
                                         <div class="flex-1"><p class="text-gray-700 mb-4">${item.description}</p></div>
-                                        <div class="flex-shrink-0 w-full xl:w-48"><div class="chart-container" style="height: 150px; max-width:150px;"><canvas id="accuracyChart"></canvas></div></div>
+                                        <div class="flex-shrink-0 w-full xl:w-auto flex justify-center"><div class="chart-container-small"><canvas id="accuracyChart"></canvas></div></div>
                                     </div>`;
                     } else {
                          content += `<p class="text-gray-700 mb-4 flex-grow">${item.description}</p>`;
                     }
-                    content += `<p class="text-sm text-gray-500"><strong>Tools:</strong> ${item.tools}</p>`;
+                    content += `<p class="text-sm text-gray-500 mt-2"><strong>Tools:</strong> ${item.tools}</p>`;
                 }
                 
                 content += `</div>`;
@@ -339,7 +351,7 @@
                         labels: ['Accuracy', ''],
                         datasets: [{
                             data: [87, 13],
-                            backgroundColor: ['#007bff', '#e9ecef'],
+                            backgroundColor: ['#3b82f6', '#e9ecef'],
                             borderWidth: 0,
                             hoverOffset: 4
                         }]
@@ -392,8 +404,12 @@
                 button.addEventListener('click', () => {
                     const tab = button.dataset.tab;
                     
-                    tabButtons.forEach(btn => btn.classList.remove('active', 'bg-blue-500', 'text-white'));
-                    button.classList.add('active', 'bg-blue-500', 'text-white');
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('bg-blue-500', 'text-white');
+                        btn.classList.add('bg-gray-200', 'text-gray-700');
+                    });
+                    button.classList.add('bg-blue-500', 'text-white');
+                    button.classList.remove('bg-gray-200', 'text-gray-700');
                     
                     tabContents.forEach(content => {
                         if (content.id === `${tab}-content`) {
@@ -413,8 +429,8 @@
             
             const navLinks = document.querySelectorAll('.nav-link, #mobile-menu a');
             navLinks.forEach(link => {
-                link.addEventListener('click', e => {
-                    if (mobileMenu.classList.contains('hidden') === false) {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
                         mobileMenu.classList.add('hidden');
                     }
                 });
@@ -426,7 +442,7 @@
                 let current = '';
                 sections.forEach(section => {
                     const sectionTop = section.offsetTop;
-                    if (pageYOffset >= sectionTop - 60) {
+                    if (window.scrollY >= sectionTop - 100) {
                         current = section.getAttribute('id');
                     }
                 });
@@ -441,3 +457,5 @@
     </script>
 </body>
 </html>
+
+```
